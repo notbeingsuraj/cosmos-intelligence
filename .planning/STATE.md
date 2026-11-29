@@ -14,7 +14,7 @@ See: .planning/PROJECT.md (updated 2026-11-30 after initialization)
 | Phase | Name | Status | Started | Completed | Notes |
 |-------|------|--------|---------|-----------|-------|
 | 1 | Foundation & Infrastructure | **Complete** | 2026-11-30 | 2026-11-30 | DB schema, FastAPI, Scheduler, Docker, LLM, Budgets, CLI |
-| 2 | Data Ingestion | **Context Gathered** | 2026-11-30 | — | 7-source adapter framework; context in 02-CONTEXT.md |
+| 2 | Data Ingestion | **Complete** | 2026-11-30 | 2026-11-30 | 7-source adapter framework, parsers, normalization, dedup, validation, enrichment, CLI |
 | 3 | Literature Intelligence | Pending | — | — | Publication discovery + citation graph |
 | 4 | Anomaly Detection | Pending | — | — | TESS/Kepler, Solar, Gaia + validation |
 | 5 | Verification & Hypothesis | Pending | — | — | Evidence tracking + hypothesis gen |
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-11-30 after initialization)
 
 | Requirement | Phase | Status | Notes |
 |-------------|-------|--------|-------|
-| INGEST-01 to INGEST-07 | 2 | Pending | 7-source ingestion framework |
+| INGEST-01 to INGEST-07 | 2 | **Complete** | 7-source ingestion framework |
 | LIT-01 to LIT-06 | 3 | Pending | Literature analysis + citation graph |
 | ANOM-01 to ANOM-07 | 4 | Pending | 3-domain anomaly detection + validation |
 | VER-01 to VER-05 | 5 | Pending | Evidence tracking + hypothesis generation |
@@ -45,9 +45,9 @@ See: .planning/PROJECT.md (updated 2026-11-30 after initialization)
 | INFRA-05 | 7 | Pending | Frontend infra |
 
 **Total v1 Requirements:** 48
-**Completed:** 8 (Phase 1)
+**Completed:** 15 (Phase 1 + Phase 2)
 **In Progress:** 0
-**Pending:** 40
+**Pending:** 33
 
 ---
 
@@ -87,12 +87,14 @@ See: .planning/PROJECT.md (updated 2026-11-30 after initialization)
 | 2026-11-30 | 1 | Phase 1 planning | 01-foundation-01-PLAN.md, 01-foundation-02-PLAN.md, 01-foundation-03-PLAN.md |
 | 2026-11-30 | 1 | Phase 1 execution | Database schema, FastAPI, Scheduler, LLM, Budgets, CLI, Docker |
 | 2026-11-30 | 2 | Phase 2 context gathering | 02-CONTEXT.md, 02-DISCUSSION-LOG.md |
+| 2026-11-30 | 2 | Phase 2 planning | 02-ingestion-01-PLAN.md, 02-ingestion-02-PLAN.md, 02-ingestion-03-PLAN.md, 02-ingestion-04-PLAN.md |
+| 2026-11-30 | 2 | Phase 2 execution | Adapter framework, 7 adapters, parsers, normalization, dedup, validation, enrichment, CLI |
 
 ## Next Actions
 
-1. **Immediate**: Plan Phase 2 (Ingestion) — see 02-CONTEXT.md for decisions
-2. **This Week**: Execute Phase 2 plans (4 plans): adapter framework, NASA ADS/arXiv adapters, observatory adapters, normalization
-3. **Next Week**: Add literature intelligence (Phase 3) for publication discovery and citation graph
+1. **Immediate**: Plan Phase 3 (Literature Intelligence) — see 03-CONTEXT.md for decisions
+2. **This Week**: Implement publication discovery, structured LLM extraction, citation graph, semantic search
+3. **Next Week**: Add anomaly detection (Phase 4) for TESS/Kepler, solar wind, Gaia stellar parameters
 
 ---
 
@@ -100,7 +102,7 @@ See: .planning/PROJECT.md (updated 2026-11-30 after initialization)
 
 | Metric | Current | Target | Phase |
 |--------|---------|--------|-------|
-| Sources integrated | 0 | 7 | 2 |
+| Sources integrated | 7 | 7 | 2 |
 | Papers indexed | 0 | 10,000+ | 3 |
 | Anomalies detected (validated) | 0 | 100+ | 4 |
 | Hypotheses generated | 0 | 50+ | 5 |
@@ -137,4 +139,4 @@ See: .planning/PROJECT.md (updated 2026-11-30 after initialization)
 
 ---
 
-*Last updated: 2026-11-30 after Phase 2 context gathering*
+*Last updated: 2026-11-30 after Phase 2 completion*
