@@ -1,7 +1,7 @@
 """VOTable parser for Gaia, MAST, etc."""
 
 import io
-from typing: Any
+from typing import Any
 from astropy.table import Table
 from astropy.io.votable import parse_single_table
 import structlog

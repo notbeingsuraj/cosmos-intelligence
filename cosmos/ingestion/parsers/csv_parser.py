@@ -2,7 +2,7 @@
 
 import io
 import csv
-from typing: Any
+from typing import Any
 import polars as pl
 import structlog
 

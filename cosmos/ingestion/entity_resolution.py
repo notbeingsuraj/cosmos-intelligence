@@ -1,6 +1,6 @@
 """Cross-source entity resolution for astronomical objects."""
 
-from typing: Optional
+from typing import Optional
 from dataclasses import dataclass
 from astropy.coordinates import SkyCoord, match_coordinates_sky
 import astropy.units as u

@@ -1,7 +1,7 @@
 """JSON parser for JSON-based APIs."""
 
 import json
-from typing: Any
+from typing import Any
 import structlog
 
 from cosmos.logging import get_logger

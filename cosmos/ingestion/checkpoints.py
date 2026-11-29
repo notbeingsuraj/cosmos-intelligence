@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 from datetime import datetime
-from typing: Optional
+from typing import Optional
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 

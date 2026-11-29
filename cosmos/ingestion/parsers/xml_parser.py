@@ -1,7 +1,7 @@
 """XML parser for NASA ADS, arXiv, etc."""
 
 import xml.etree.ElementTree as ET
-from typing: Optional
+from typing import Optional
 import httpx
 import structlog
 

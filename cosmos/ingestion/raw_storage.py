@@ -4,8 +4,8 @@ import os
 import xxhash
 import polars as pl
 from datetime import datetime
-from pathlib: Path
-from typing: Optional
+from pathlib import Path
+from typing import Optional
 import structlog
 
 from cosmos.config import settings

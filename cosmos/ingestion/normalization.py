@@ -1,7 +1,7 @@
 """Coordinate and unit normalization using Astropy."""
 
 from datetime import datetime
-from typing: Optional, Any
+from typing import Optional, Any
 from dataclasses import dataclass
 from astropy.coordinates import SkyCoord, ICRS, FK5, Galactic, AltAz, EarthLocation
 from astropy import units as u

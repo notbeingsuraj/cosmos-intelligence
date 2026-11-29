@@ -1,7 +1,7 @@
 """FITS parser for MAST light curves, images."""
 
 import io
-from typing: Any
+from typing import Any
 from astropy.io import fits
 from astropy.table import Table
 import numpy as np

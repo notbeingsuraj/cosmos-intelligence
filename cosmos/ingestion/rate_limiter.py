@@ -3,7 +3,7 @@
 import asyncio
 import time
 from dataclasses import dataclass, field
-from typing: Optional
+from typing import Optional
 import structlog
 
 from cosmos.logging import get_logger

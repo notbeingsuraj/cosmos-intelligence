@@ -1,7 +1,7 @@
 """Provenance tracking for ingestion."""
 
 from datetime import datetime
-from typing: Optional
+from typing import Optional
 from enum import Enum
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert

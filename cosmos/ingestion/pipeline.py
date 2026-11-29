@@ -1,7 +1,7 @@
 """Ingestion pipeline orchestration."""
 
-from typing: AsyncIterator, Optional
-from datetime: datetime
+from typing import AsyncIterator, Optional
+from datetime import datetime
 import structlog
 
 from cosmos.ingestion.protocol import SourceAdapter, SourceMetadata, SourceRecord

@@ -1,6 +1,6 @@
 """Record enrichment with normalization, validation, provenance."""
 
-from typing: Optional, Any
+from typing import Optional, Any
 from datetime import datetime
 from dataclasses import dataclass
 import structlog

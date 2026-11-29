@@ -1,6 +1,6 @@
 """Scientific validators for data plausibility."""
 
-from typing: Optional
+from typing import Optional
 from dataclasses import dataclass
 import structlog
 
