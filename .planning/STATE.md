@@ -13,7 +13,7 @@ See: .planning/PROJECT.md (updated 2026-11-30 after initialization)
 
 | Phase | Name | Status | Started | Completed | Notes |
 |-------|------|--------|---------|-----------|-------|
-| 1 | Foundation & Infrastructure | **Active** | 2026-11-30 | — | DB schema, FastAPI, Scheduler, Docker |
+| 1 | Foundation & Infrastructure | **Executing** | 2026-11-30 | — | DB schema, FastAPI, Scheduler, Docker |
 | 2 | Data Ingestion | Pending | — | — | 7-source adapter framework |
 | 3 | Literature Intelligence | Pending | — | — | Publication discovery + citation graph |
 | 4 | Anomaly Detection | Pending | — | — | TESS/Kepler, Solar, Gaia + validation |
