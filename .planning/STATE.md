@@ -13,7 +13,7 @@ See: .planning/PROJECT.md (updated 2026-11-30 after initialization)
 
 | Phase | Name | Status | Started | Completed | Notes |
 |-------|------|--------|---------|-----------|-------|
-| 1 | Foundation & Infrastructure | **Active** | 2026-11-30 | — | DB schema, FastAPI, Scheduler, Docker |
+| 1 | Foundation & Infrastructure | **Complete** | 2026-11-30 | 2026-11-30 | DB schema, FastAPI, Scheduler, Docker, LLM, Budgets, CLI |
 | 2 | Data Ingestion | Pending | — | — | 7-source adapter framework |
 | 3 | Literature Intelligence | Pending | — | — | Publication discovery + citation graph |
 | 4 | Anomaly Detection | Pending | — | — | TESS/Kepler, Solar, Gaia + validation |
@@ -34,12 +34,20 @@ See: .planning/PROJECT.md (updated 2026-11-30 after initialization)
 | VER-01 to VER-05 | 5 | Pending | Evidence tracking + hypothesis generation |
 | REPORT-01 to REPORT-05 | 6 | Pending | 9-section daily report |
 | DASH-01 to DASH-11 | 7 | Pending | 9-page dashboard |
-| INFRA-01 to INFRA-09 | 1,7 | Pending | Foundation + frontend infra |
+| INFRA-01 | 1 | **Complete** | Database schema & migrations |
+| INFRA-02 | 1 | **Complete** | FastAPI app skeleton |
+| INFRA-03 | 1 | **Complete** | Scheduler & core services |
+| INFRA-04 | 1 | **Complete** | APScheduler daily job |
+| INFRA-06 | 1 | **Complete** | Structured logging |
+| INFRA-07 | 1 | **Complete** | Pydantic Settings config |
+| INFRA-08 | 1 | **Complete** | Resource budgets |
+| INFRA-09 | 1 | **Complete** | Graceful degradation |
+| INFRA-05 | 7 | Pending | Frontend infra |
 
 **Total v1 Requirements:** 48
-**Completed:** 0
+**Completed:** 8 (Phase 1)
 **In Progress:** 0
-**Pending:** 48
+**Pending:** 40
 
 ---
 
@@ -72,9 +80,9 @@ See: .planning/PROJECT.md (updated 2026-11-30 after initialization)
 
 ## Next Actions
 
-1. **Immediate**: Begin Phase 1 Plan 01-foundation-01 (Database schema & migrations)
-2. **This Week**: Complete Phase 1 (3 plans), verify Docker Compose + PostgreSQL + pgvector
-3. **Next Week**: Start Phase 2 (Ingestion) with adapter framework
+1. **Immediate**: Start Phase 2 (Ingestion) with adapter framework — see 02-ingestion-01-PLAN.md
+2. **This Week**: Implement 7-source ingestion framework with incremental sync, rate limiting, raw preservation
+3. **Next Week**: Add literature intelligence (Phase 3) for publication discovery and citation graph
 
 ---
 
@@ -119,4 +127,4 @@ See: .planning/PROJECT.md (updated 2026-11-30 after initialization)
 
 ---
 
-*Last updated: 2026-11-30 after initialization*
+*Last updated: 2026-11-30 after Phase 1 completion*
