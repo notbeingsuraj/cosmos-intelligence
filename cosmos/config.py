@@ -51,6 +51,10 @@ class IngestionSettings(BaseSettings):
     request_timeout_seconds: int = 30
     max_retries: int = 3
     backoff_factor: float = 1.5
+    batch_size: int = 100
+    checkpoint_interval_seconds: int = 30
+    raw_storage_path: str = "data/raw"
+    manifest_compression: str = "snappy"
 
     model_config = SettingsConfigDict(env_prefix="INGEST_")
 
