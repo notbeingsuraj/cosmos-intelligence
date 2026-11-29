@@ -152,8 +152,14 @@ flowchart TD
     D -. provenance .-> I
     G -. contradicts or supports .-> F
 
-    classDef planned fill:#0d1030,stroke:#7fb2ff,stroke-dasharray:4 4,color:#cfd8ff;
-    class A1,A2,A3,A4,A5,B,C,D,E,F,G,H,I planned;
+    classDef src fill:#0d1a3a,stroke:#5ee7ff,stroke-dasharray:4 4,color:#bff3ff;
+    classDef ing fill:#1a1346,stroke:#9a7bff,stroke-dasharray:4 4,color:#e0d6ff;
+    classDef sci fill:#2a1040,stroke:#ff6ad5,stroke-dasharray:4 4,color:#ffd6f3;
+    classDef out fill:#3a1a14,stroke:#ff8a3d,stroke-dasharray:4 4,color:#ffe1c2;
+    class A1,A2,A3,A4,A5 src;
+    class B,C,D ing;
+    class E,F,G,H sci;
+    class I out;
 ```
 
 <details>
@@ -224,7 +230,7 @@ Illustrative target layout. Replace with the real tree (`tree -L 3 -I '.git|.ven
 
 ```text
 cosmos-intelligence/
-├── assets/                # README visuals (hero.svg, divider.svg)
+├── assets/                # README visuals (hero.svg, divider.svg, footer.svg)
 ├── backend/               # API and services
 ├── pipeline/              # acquisition, normalization, analysis
 ├── agents/                # literature and hypothesis agents
@@ -395,13 +401,13 @@ Contributions are welcome from developers, astronomers, astrophysicists, data sc
 
 This project is intended to build on publicly accessible data from NASA, ESA, STScI/MAST, the Gaia mission, NASA ADS, arXiv, JPL, NOAA, and other archives. Respect each provider's citation and acknowledgment policy when using their data.
 
-The hero and divider graphics in `assets/` are original, self-contained SVG illustrations generated for this project and use no third-party imagery. If you add NASA, ESA, or CSA imagery (for example from the James Webb Space Telescope), verify the specific image's usage terms and credit it here, for example: *"Image: NASA, ESA, CSA, STScI."*
+The hero, divider, and footer graphics in `assets/` are original, self-contained animated SVG illustrations (spiral galaxy, ringed planet, comet, nebulae) created for this project. They use no third-party imagery and need no attribution. If you add NASA, ESA, or CSA imagery (for example from the James Webb Space Telescope), verify the specific image's usage terms and credit it here, for example: *"Image: NASA, ESA, CSA, STScI."*
 
 <br>
 
 <div align="center">
 
-<img src="assets/divider.svg" width="100%" alt="">
+<img src="assets/footer.svg" width="100%" alt="">
 
 *"We do not seek to make the universe more mysterious.<br>We seek to understand what the evidence has yet to reveal."*
 
