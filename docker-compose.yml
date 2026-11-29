@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: cosmos-postgres
+    environment:
+      POSTGRES_DB: cosmos
+      POSTGRES_USER: cosmos
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cosmos}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./alembic:/alembic:ro
+      - ./scripts/init-db.sh:/docker-entrypoint-initdb.d/init-db.sh:ro
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cosmos -d cosmos"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
