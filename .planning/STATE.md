@@ -15,7 +15,7 @@ See: .planning/PROJECT.md (updated 2026-11-30 after initialization)
 |-------|------|--------|---------|-----------|-------|
 | 1 | Foundation & Infrastructure | **Complete** | 2026-11-30 | 2026-11-30 | DB schema, FastAPI, Scheduler, Docker, LLM, Budgets, CLI |
 | 2 | Data Ingestion | **Complete** | 2026-11-30 | 2026-11-30 | 7-source adapter framework, parsers, normalization, dedup, validation, enrichment, CLI |
-| 3 | Literature Intelligence | **Planned** | 2026-11-30 | — | 4 plans ready for execution |
+| 3 | Literature Intelligence | **Implemented** | 2026-12-01 | 2026-12-01 | 4 plans implemented, models/migrations/code complete |
 | 4 | Anomaly Detection | Pending | — | — | TESS/Kepler, Solar, Gaia + validation |
 | 5 | Verification & Hypothesis | Pending | — | — | Evidence tracking + hypothesis gen |
 | 6 | Daily Report Generation | Pending | — | — | 9-section automated report |
@@ -95,8 +95,8 @@ See: .planning/PROJECT.md (updated 2026-11-30 after initialization)
 
 ## Next Actions
 
-1. **Immediate**: Execute Phase 3 plans (4 plans): publication discovery, LLM extraction, citation graph, contradiction/gap detection
-2. **This Week**: Execute Phase 3 plans, verify with plan checker
+1. **Immediate**: Set up PostgreSQL with pgvector extension to run migrations and test Phase 3
+2. **This Week**: Run `alembic upgrade head` to create tables, test Phase 3 pipeline
 3. **Next Week**: Add anomaly detection (Phase 4) for TESS/Kepler, solar wind, Gaia stellar parameters
 
 ---
