@@ -13,6 +13,7 @@ from typing import Optional
 from uuid import uuid4
 
 from pgvector.sqlalchemy import Vector
+import sqlalchemy as sa
 from sqlalchemy import (
     JSON,
     Column,
@@ -20,6 +21,7 @@ from sqlalchemy import (
     ForeignKey,
     Index,
     Integer,
+    PrimaryKeyConstraint,
     String,
     Text,
     func,
@@ -73,7 +75,7 @@ class AgentJob(Base):
     tokens_used = Column(Integer, default=0)
     api_calls = Column(Integer, default=0)
     duration_seconds = Column(Integer, default=0)
-    metadata = Column(JSON, nullable=False, default={})
+    job_metadata = Column(JSON, nullable=False, default={})
     created_at = Column(DateTime, nullable=False, server_default=func.now())
 
 
@@ -149,7 +151,6 @@ class Observation(Base):
         Index("ix_observations_object_name", "object_name"),
         Index("ix_observations_observation_date", "observation_date"),
         Index("ix_observations_coordinates", "coordinates", postgresql_using="gin"),
-        text("PARTITION BY RANGE (observation_date)"),
         {"schema": "ingestion"},
     )
 
@@ -162,7 +163,7 @@ class Observation(Base):
     wavelength = Column(String(50), nullable=True)  # optical, X-ray, radio, etc.
     data_url = Column(String(500), nullable=True)
     raw_data_path = Column(String(500), nullable=True)  # Path to preserved raw file
-    metadata = Column(JSON, nullable=False, default={})
+    obs_metadata = Column(JSON, nullable=False, default={})
     processed = Column(String(10), default="false")  # "true"/"false"
     created_at = Column(DateTime, nullable=False, server_default=func.now())
 
@@ -176,6 +177,7 @@ class Paper(Base):
     __tablename__ = "papers"
     __table_args__ = (
         Index("ix_papers_publication_id", "publication_id"),
+        Index("ix_papers_embedding", "embedding", postgresql_using="hnsw", postgresql_with={"m": 16, "ef_construction": 64}),
         {"schema": "literature"},
     )
 
@@ -189,7 +191,10 @@ class Paper(Base):
     assumptions = Column(JSON, nullable=False, default=[])
     disagreements = Column(JSON, nullable=False, default=[])
     source_spans = Column(JSON, nullable=False, default={})  # char offsets in source
+    extraction_confidence = Column(JSON, nullable=False, default={})
+    embedding = Column(Vector(3072), nullable=True)
     created_at = Column(DateTime, nullable=False, server_default=func.now())
+    updated_at = Column(DateTime, nullable=False, server_default=func.now(), onupdate=func.now())
 
 
 class Author(Base):
@@ -221,21 +226,106 @@ class Citation(Base):
     created_at = Column(DateTime, nullable=False, server_default=func.now())
 
 
+class Object(Base):
+    """Astronomical objects"""
+    __tablename__ = "objects"
+    __table_args__ = (
+        Index("ix_objects_name", "name"),
+        Index("ix_objects_coordinates", "coordinates", postgresql_using="gin"),
+        {"schema": "literature"},
+    )
+
+    id = Column(PG_UUID(as_uuid=True), primary_key=True, default=uuid4)
+    name = Column(String(200), nullable=False)
+    coordinates = Column(JSON, nullable=True)  # RA, Dec, frame, epoch
+    aliases = Column(JSON, nullable=False, default=[])
+    created_at = Column(DateTime, nullable=False, server_default=func.now())
+
+
+class Instrument(Base):
+    """Scientific instruments"""
+    __tablename__ = "instruments"
+    __table_args__ = (
+        Index("ix_instruments_name", "name"),
+        {"schema": "literature"},
+    )
+
+    id = Column(PG_UUID(as_uuid=True), primary_key=True, default=uuid4)
+    name = Column(String(200), nullable=False)
+    wavelength = Column(String(100), nullable=True)
+    facility = Column(String(200), nullable=True)
+    created_at = Column(DateTime, nullable=False, server_default=func.now())
+
+
 class Claim(Base):
     """Scientific claims extracted from papers"""
     __tablename__ = "claims"
     __table_args__ = (
         Index("ix_claims_paper_id", "paper_id"),
+        Index("ix_claims_object_id", "object_id"),
         Index("ix_claims_confidence", "confidence_level"),
         {"schema": "literature"},
     )
 
     id = Column(PG_UUID(as_uuid=True), primary_key=True, default=uuid4)
     paper_id = Column(PG_UUID(as_uuid=True), ForeignKey("literature.papers.id"), nullable=False)
+    object_id = Column(PG_UUID(as_uuid=True), ForeignKey("literature.objects.id"), nullable=True)
     claim_text = Column(Text, nullable=False)
     confidence_level = Column(String(30), nullable=False)  # established, strongly_supported, preliminary, exploratory, speculative, rejected
     evidence = Column(JSON, nullable=False, default=[])
     created_at = Column(DateTime, nullable=False, server_default=func.now())
+
+
+# Junction tables for many-to-many relationships
+
+class PaperAuthor(Base):
+    """Many-to-many: Paper <-> Author"""
+    __tablename__ = "paper_authors"
+    __table_args__ = (
+        sa.PrimaryKeyConstraint("paper_id", "author_id"),
+        {"schema": "literature"},
+    )
+
+    paper_id = Column(PG_UUID(as_uuid=True), ForeignKey("literature.papers.id"), nullable=False)
+    author_id = Column(PG_UUID(as_uuid=True), ForeignKey("literature.authors.id"), nullable=False)
+    author_order = Column(Integer, nullable=True)
+
+
+class PaperObject(Base):
+    """Many-to-many: Paper <-> Object"""
+    __tablename__ = "paper_objects"
+    __table_args__ = (
+        sa.PrimaryKeyConstraint("paper_id", "object_id"),
+        {"schema": "literature"},
+    )
+
+    paper_id = Column(PG_UUID(as_uuid=True), ForeignKey("literature.papers.id"), nullable=False)
+    object_id = Column(PG_UUID(as_uuid=True), ForeignKey("literature.objects.id"), nullable=False)
+    relationship = Column(String(50), nullable=True)  # observes, measures, discovers, etc.
+
+
+class PaperInstrument(Base):
+    """Many-to-many: Paper <-> Instrument"""
+    __tablename__ = "paper_instruments"
+    __table_args__ = (
+        sa.PrimaryKeyConstraint("paper_id", "instrument_id"),
+        {"schema": "literature"},
+    )
+
+    paper_id = Column(PG_UUID(as_uuid=True), ForeignKey("literature.papers.id"), nullable=False)
+    instrument_id = Column(PG_UUID(as_uuid=True), ForeignKey("literature.instruments.id"), nullable=False)
+
+
+class PaperClaim(Base):
+    """Many-to-many: Paper <-> Claim"""
+    __tablename__ = "paper_claims"
+    __table_args__ = (
+        sa.PrimaryKeyConstraint("paper_id", "claim_id"),
+        {"schema": "literature"},
+    )
+
+    paper_id = Column(PG_UUID(as_uuid=True), ForeignKey("literature.papers.id"), nullable=False)
+    claim_id = Column(PG_UUID(as_uuid=True), ForeignKey("literature.claims.id"), nullable=False)
 
 
 # =============================================================================
@@ -264,7 +354,7 @@ class Anomaly(Base):
     observed_value = Column(JSON, nullable=False)  # Actual measurement
     deviation_score = Column(String(50), nullable=False)  # Z-score, p-value, anomaly score
     significance = Column(String(50), nullable=False)  # Statistical significance
-    metadata = Column(JSON, nullable=False, default={})  # Method-specific params
+    anomaly_metadata = Column(JSON, nullable=False, default={})  # Method-specific params
     status = Column(String(20), nullable=False, default="new")  # new, investigating, verified, rejected, known
     confidence = Column(String(30), nullable=False, default="exploratory")  # established, strongly_supported, preliminary, exploratory, speculative, rejected
     evidence = Column(JSON, nullable=False, default=[])  # Links to supporting publications, datasets
@@ -287,7 +377,7 @@ class Correlation(Base):
     correlation_type = Column(String(50), nullable=False)  # temporal, spatial, physical
     correlation_value = Column(String(50), nullable=False)
     p_value = Column(String(50), nullable=True)
-    metadata = Column(JSON, nullable=False, default={})
+    correlation_metadata = Column(JSON, nullable=False, default={})
     created_at = Column(DateTime, nullable=False, server_default=func.now())
 
 

@@ -10,6 +10,10 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from alembic import context
 
+# Load .env file before importing settings
+from dotenv import load_dotenv
+load_dotenv(Path(__file__).parent.parent / ".env")
+
 # Add project root to path
 sys.path.append(str(Path(__file__).parent.parent))
 
@@ -19,8 +23,8 @@ from cosmos.db.models import Base
 # Alembic Config object
 config = context.config
 
-# Override sqlalchemy.url from settings
-config.set_main_option("sqlalchemy.url", settings.database.url.replace("postgresql+asyncpg://", "postgresql://"))
+# Override sqlalchemy.url from settings - keep asyncpg for async engine
+config.set_main_option("sqlalchemy.url", settings.database.url)
 
 # Interpret the config file for Python logging
 if config.config_file_name is not None:
