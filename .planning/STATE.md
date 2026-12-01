@@ -16,7 +16,7 @@ See: .planning/PROJECT.md (updated 2026-11-30 after initialization)
 | 1 | Foundation & Infrastructure | **Complete** | 2026-11-30 | 2026-11-30 | DB schema, FastAPI, Scheduler, Docker, LLM, Budgets, CLI |
 | 2 | Data Ingestion | **Complete** | 2026-11-30 | 2026-11-30 | 7-source adapter framework, parsers, normalization, dedup, validation, enrichment, CLI |
 | 3 | Literature Intelligence | **Implemented** | 2026-12-01 | 2026-12-01 | 4 plans implemented, models/migrations/code complete |
-| 4 | Anomaly Detection | Pending | — | — | TESS/Kepler, Solar, Gaia + validation |
+| 4 | Anomaly Detection | **Planned** | 2026-12-01 | — | 6 plans ready for execution across 3 waves |
 | 5 | Verification & Hypothesis | Pending | — | — | Evidence tracking + hypothesis gen |
 | 6 | Daily Report Generation | Pending | — | — | 9-section automated report |
 | 7 | Dashboard & API | Pending | — | — | 9-page React observatory dashboard |
@@ -29,8 +29,8 @@ See: .planning/PROJECT.md (updated 2026-11-30 after initialization)
 | Requirement | Phase | Status | Notes |
 |-------------|-------|--------|-------|
 | INGEST-01 to INGEST-07 | 2 | **Complete** | 7-source ingestion framework |
-| LIT-01 to LIT-06 | 3 | **Context Gathered** | Literature analysis + citation graph |
-| ANOM-01 to ANOM-07 | 4 | Pending | 3-domain anomaly detection + validation |
+| LIT-01 to LIT-06 | 3 | **Complete** | Literature analysis + citation graph |
+| ANOM-01 to ANOM-07 | 4 | **Planned** | 6 plans ready across 3 waves |
 | VER-01 to VER-05 | 5 | Pending | Evidence tracking + hypothesis generation |
 | REPORT-01 to REPORT-05 | 6 | Pending | 9-section daily report |
 | DASH-01 to DASH-11 | 7 | Pending | 9-page dashboard |
@@ -45,9 +45,9 @@ See: .planning/PROJECT.md (updated 2026-11-30 after initialization)
 | INFRA-05 | 7 | Pending | Frontend infra |
 
 **Total v1 Requirements:** 48
-**Completed:** 15 (Phase 1 + Phase 2)
-**In Progress:** 6 (Phase 3 context)
-**Pending:** 27
+**Completed:** 21 (Phase 1 + Phase 2 + Phase 3)
+**In Progress:** 7 (Phase 4 context/planning)
+**Pending:** 20
 
 ---
 
@@ -90,14 +90,16 @@ See: .planning/PROJECT.md (updated 2026-11-30 after initialization)
 | 2026-11-30 | 2 | Phase 2 planning | 02-ingestion-01-PLAN.md, 02-ingestion-02-PLAN.md, 02-ingestion-03-PLAN.md, 02-ingestion-04-PLAN.md |
 | 2026-11-30 | 2 | Phase 2 execution | Adapter framework, 7 adapters, parsers, normalization, dedup, validation, enrichment, CLI |
 | 2026-11-30 | 3 | Phase 3 context gathering | 03-CONTEXT.md, 03-DISCUSSION-LOG.md |
-| 2026-11-30 | 3 | Phase 3 research | 03-RESEARCH.md |
+| 2026-12-01 | 3 | Phase 3 research | 03-RESEARCH.md |
 | 2026-12-01 | 3 | Phase 3 planning | 03-literature-01-PLAN.md, 03-literature-02-PLAN.md, 03-literature-03-PLAN.md, 03-literature-04-PLAN.md |
+| 2026-12-01 | 4 | Phase 4 context gathering | 04-CONTEXT.md, 04-DISCUSSION-LOG.md |
+| 2026-12-01 | 4 | Phase 4 planning | 04-anomaly-01-PLAN.md, 04-anomaly-02-PLAN.md, 04-anomaly-03-PLAN.md, 04-anomaly-04-PLAN.md, 04-anomaly-05-PLAN.md, 04-anomaly-06-PLAN.md |
 
 ## Next Actions
 
 1. **Immediate**: Set up PostgreSQL with pgvector extension to run migrations and test Phase 3
-2. **This Week**: Run `alembic upgrade head` to create tables, test Phase 3 pipeline
-3. **Next Week**: Add anomaly detection (Phase 4) for TESS/Kepler, solar wind, Gaia stellar parameters
+2. **This Week**: Run `alembic upgrade head` to create tables, test Phase 3 pipeline, then begin Phase 4 execution
+3. **Next Week**: Execute Phase 4 Wave 1 (LightCurveAnalyzer, SolarWindAnalyzer, GaiaOutlierAnalyzer)
 
 ---
 
@@ -142,4 +144,4 @@ See: .planning/PROJECT.md (updated 2026-11-30 after initialization)
 
 ---
 
-*Last updated: 2026-12-01 after Phase 3 planning*
+*Last updated: 2026-12-01 after Phase 4 planning*
