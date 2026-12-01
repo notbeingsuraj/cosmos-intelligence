@@ -15,7 +15,7 @@ See: .planning/PROJECT.md (updated 2026-11-30 after initialization)
 |-------|------|--------|---------|-----------|-------|
 | 1 | Foundation & Infrastructure | **Complete** | 2026-11-30 | 2026-11-30 | DB schema, FastAPI, Scheduler, Docker, LLM, Budgets, CLI |
 | 2 | Data Ingestion | **Complete** | 2026-11-30 | 2026-11-30 | 7-source adapter framework, parsers, normalization, dedup, validation, enrichment, CLI |
-| 3 | Literature Intelligence | **Context Gathered** | 2026-11-30 | — | Publication discovery, LLM extraction, citation graph, contradiction detection, gap detection |
+| 3 | Literature Intelligence | **Planned** | 2026-11-30 | — | 4 plans ready for execution |
 | 4 | Anomaly Detection | Pending | — | — | TESS/Kepler, Solar, Gaia + validation |
 | 5 | Verification & Hypothesis | Pending | — | — | Evidence tracking + hypothesis gen |
 | 6 | Daily Report Generation | Pending | — | — | 9-section automated report |
@@ -90,11 +90,13 @@ See: .planning/PROJECT.md (updated 2026-11-30 after initialization)
 | 2026-11-30 | 2 | Phase 2 planning | 02-ingestion-01-PLAN.md, 02-ingestion-02-PLAN.md, 02-ingestion-03-PLAN.md, 02-ingestion-04-PLAN.md |
 | 2026-11-30 | 2 | Phase 2 execution | Adapter framework, 7 adapters, parsers, normalization, dedup, validation, enrichment, CLI |
 | 2026-11-30 | 3 | Phase 3 context gathering | 03-CONTEXT.md, 03-DISCUSSION-LOG.md |
+| 2026-11-30 | 3 | Phase 3 research | 03-RESEARCH.md |
+| 2026-12-01 | 3 | Phase 3 planning | 03-literature-01-PLAN.md, 03-literature-02-PLAN.md, 03-literature-03-PLAN.md, 03-literature-04-PLAN.md |
 
 ## Next Actions
 
-1. **Immediate**: Plan Phase 3 (Literature Intelligence) — see 03-CONTEXT.md for decisions
-2. **This Week**: Execute Phase 3 plans (4 plans): publication discovery, LLM extraction, citation graph, contradiction/gap detection
+1. **Immediate**: Execute Phase 3 plans (4 plans): publication discovery, LLM extraction, citation graph, contradiction/gap detection
+2. **This Week**: Execute Phase 3 plans, verify with plan checker
 3. **Next Week**: Add anomaly detection (Phase 4) for TESS/Kepler, solar wind, Gaia stellar parameters
 
 ---
@@ -140,4 +142,4 @@ See: .planning/PROJECT.md (updated 2026-11-30 after initialization)
 
 ---
 
-*Last updated: 2026-11-30 after Phase 3 context gathering*
+*Last updated: 2026-12-01 after Phase 3 planning*
