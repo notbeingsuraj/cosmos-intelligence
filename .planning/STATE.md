@@ -16,7 +16,7 @@ See: .planning/PROJECT.md (updated 2026-11-30 after initialization)
 | 1 | Foundation & Infrastructure | **Complete** | 2026-11-30 | 2026-11-30 | DB schema, FastAPI, Scheduler, Docker, LLM, Budgets, CLI |
 | 2 | Data Ingestion | **Complete** | 2026-11-30 | 2026-11-30 | 7-source adapter framework, parsers, normalization, dedup, validation, enrichment, CLI |
 | 3 | Literature Intelligence | **Implemented** | 2026-12-01 | 2026-12-01 | 4 plans implemented, models/migrations/code complete |
-| 4 | Anomaly Detection | **Planned** | 2026-12-01 | — | 6 plans ready for execution across 3 waves |
+| 4 | Anomaly Detection | **Executing** | 2026-12-01 | — | Wave 1 executing (LightCurve + SolarWind) |
 | 5 | Verification & Hypothesis | Pending | — | — | Evidence tracking + hypothesis gen |
 | 6 | Daily Report Generation | Pending | — | — | 9-section automated report |
 | 7 | Dashboard & API | Pending | — | — | 9-page React observatory dashboard |
@@ -30,7 +30,7 @@ See: .planning/PROJECT.md (updated 2026-11-30 after initialization)
 |-------------|-------|--------|-------|
 | INGEST-01 to INGEST-07 | 2 | **Complete** | 7-source ingestion framework |
 | LIT-01 to LIT-06 | 3 | **Complete** | Literature analysis + citation graph |
-| ANOM-01 to ANOM-07 | 4 | **Planned** | 6 plans ready across 3 waves |
+| ANOM-01 to ANOM-07 | 4 | **In Progress** | Wave 1 executing (LightCurve + SolarWind) |
 | VER-01 to VER-05 | 5 | Pending | Evidence tracking + hypothesis generation |
 | REPORT-01 to REPORT-05 | 6 | Pending | 9-section daily report |
 | DASH-01 to DASH-11 | 7 | Pending | 9-page dashboard |
@@ -144,4 +144,4 @@ See: .planning/PROJECT.md (updated 2026-11-30 after initialization)
 
 ---
 
-*Last updated: 2026-12-01 after Phase 4 planning*
+*Last updated: 2026-12-01 after Phase 4 Wave 1 start*
