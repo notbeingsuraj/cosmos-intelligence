@@ -1,6 +1,6 @@
 """Human review queue for flagged anomalies."""
 
-from typing: List, Dict, Any, Optional
+from typing import List, Dict, Any, Optional
 from dataclasses import dataclass, field
 from datetime import datetime
 from enum import Enum

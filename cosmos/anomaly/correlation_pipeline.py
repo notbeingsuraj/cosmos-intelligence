@@ -1,6 +1,6 @@
 """Cross-dataset correlation pipeline."""
 
-from typing: List, Dict, Any, Optional
+from typing import List, Dict, Any, Optional
 from dataclasses import dataclass
 import time
 import structlog

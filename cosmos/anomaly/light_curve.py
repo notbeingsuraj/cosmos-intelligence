@@ -33,6 +33,10 @@ class LightCurvePipeline:
         self.detector = LightCurveAnomalyDetector()
         self.artifact_library = ArtifactTemplateLibrary()
     
+    async def initialize(self):
+        """Initialize the pipeline."""
+        pass
+    
     async def process_target(self, target_id: str, mission: str = 'TESS', 
                             sector: Optional[int] = None,
                             save_to_db: bool = True) -> LightCurveAnomalyResult:
@@ -102,25 +106,29 @@ class LightCurvePipeline:
     
     async def _save_anomalies(self, anomalies: List[Dict], target_id: str):
         """Save anomalies to database."""
-        async for db in get_db():
-            for anomaly in anomalies:
-                anomaly_obj = Anomaly(
-                    id=uuid.uuid4(),
-                    detection_method=anomaly['method'],
-                    dataset_id=target_id,
-                    object_name=anomaly.get('object_name', 'unknown'),
-                    coordinates=anomaly.get('coordinates'),
-                    expected_value=anomaly.get('expected_value', {}),
-                    observed_value=anomaly.get('observed_value', {}),
-                    deviation_score=str(anomaly.get('scores', [0])[0]) if anomaly.get('scores') else '0',
-                    significance=str(anomaly.get('metadata', {}).get('p_value', 0)),
-                    anomaly_metadata=anomaly.get('metadata', {}),
-                    status='new',
-                    confidence='exploratory',
-                    evidence=[],
-                )
-                db.add(anomaly)
-            await db.commit()
+        try:
+            async for db in get_db():
+                for anomaly in anomalies:
+                    anomaly_obj = Anomaly(
+                        id=uuid.uuid4(),
+                        detection_method=anomaly['method'],
+                        dataset_id=target_id,
+                        object_name=anomaly.get('object_name', 'unknown'),
+                        coordinates=anomaly.get('coordinates'),
+                        expected_value=anomaly.get('expected_value', {}),
+                        observed_value=anomaly.get('observed_value', {}),
+                        deviation_score=str(anomaly.get('scores', [0])[0]) if anomaly.get('scores') else '0',
+                        significance=str(anomaly.get('metadata', {}).get('p_value', 0)),
+                        anomaly_metadata=anomaly.get('metadata', {}),
+                        status='new',
+                        confidence='exploratory',
+                        evidence=[],
+                    )
+                    db.add(anomaly_obj)
+                await db.commit()
+        except Exception:
+            # If database save fails, log but don't block pipeline
+            logger.error("save_anomalies_failed", target_id=target_id, exc_info=True)
     
     async def run_ingestion(self, source_ids: Optional[List[str]] = None, dry_run: bool = False, limit: Optional[int] = None) -> dict:
         """Run the ingestion phase for specified sources or all enabled sources."""
@@ -144,13 +152,17 @@ class LightCurvePipeline:
         """Ingest data from a single source."""
         # Get source config
         async for db in get_db():
-            from sqlalchemy import select
-            from cosmos.db.models import Source
-            result = await db.execute(select(Source).where(Source.id == source_id))
-            source = result.scalar_one_or_none()
-            if not source:
+            try:
+                from sqlalchemy import select
+                from cosmos.db.models import Source
+                result = await db.execute(select(Source).where(Source.id == source_id))
+                source = result.scalar_one_or_none()
+                if not source:
+                    raise AdapterNotFoundError(f"Source not found: {source_id}")
+                config = source.config or {}
+            except Exception:
                 raise AdapterNotFoundError(f"Source not found: {source_id}")
-            config = source.config or {}
+            break
         
         # Create adapter
         adapter = await create_adapter(source_id, config)
@@ -173,7 +185,7 @@ class LightCurvePipeline:
         
         try:
             async for metadata in adapter.fetch_metadata(since=since, limit=limit):
-                # Fetch full data
+                # Fetch full record
                 raw_record = await adapter.fetch_data(metadata.record_id)
                 
                 # Parse
@@ -212,9 +224,19 @@ class LightCurvePipeline:
             stats["completed_at"] = datetime.utcnow().isoformat()
             return stats
         
-        async def _is_duplicate(self, normalized: dict) -> bool:
-            """Check for duplicates using content hash."""
-            content_hash = xxhash.xxh3_64_hexdigest(json.dumps(normalized, sort_keys=True))
+        except Exception as e:
+            logger.error("source_ingestion_failed", source=source_id, error=str(e))
+            stats["status"] = "failed"
+            stats["error"] = str(e)
+            return stats
+        
+        finally:
+            await adapter.close()
+    
+    async def _is_duplicate(self, normalized: dict) -> bool:
+        """Check for duplicates using content hash."""
+        content_hash = xxhash.xxh3_64_hexdigest(json.dumps(normalized, sort_keys=True))
+        try:
             async for db in get_db():
                 from sqlalchemy import select
                 from cosmos.db.models import Publication, Observation
@@ -236,47 +258,57 @@ class LightCurvePipeline:
                     )
                     if result.scalar_one_or_none():
                         return True
-            
-            return False
+                
+                return False
         
-        async def _store_record(self, source_id: str, normalized: dict):
-            """Store normalized record in database."""
-            # Determine if publication or observation
-            if 'abstract' in normalized:
-                # Publication
-                from cosmos.db.models import Publication
-                pub = Publication(
-                    id=normalized['id'],
-                    source_id=source_id,
-                    title=normalized['title'],
-                    authors=normalized.get('authors', []),
-                    abstract=normalized.get('abstract'),
-                    categories=normalized.get('categories', []),
-                    published_date=normalized['published_date'],
-                    doi=normalized.get('doi'),
-                    url=normalized.get('url'),
-                    raw_metadata=normalized.get('raw_metadata', {}),
-                    structured_extraction=normalized.get('structured_extraction'),
-                )
+        except Exception:
+            # If database query fails, assume not duplicate to avoid blocking
+            return False
+    
+    async def _store_record(self, source_id: str, normalized: dict):
+        """Store normalized record in database."""
+        # Determine if publication or observation
+        if 'abstract' in normalized:
+            # Publication
+            from cosmos.db.models import Publication
+            pub = Publication(
+                id=normalized['id'],
+                source_id=source_id,
+                title=normalized['title'],
+                authors=normalized.get('authors', []),
+                abstract=normalized.get('abstract'),
+                categories=normalized.get('categories', []),
+                published_date=normalized['published_date'],
+                doi=normalized.get('doi'),
+                url=normalized.get('url'),
+                raw_metadata=normalized.get('raw_metadata', {}),
+                structured_extraction=normalized.get('structured_extraction'),
+            )
+            try:
                 async for db in get_db():
                     db.add(pub)
                     await db.commit()
-            else:
-                # Observation
-                from cosmos.db.models import Observation
-                obs = Observation(
-                    id=normalized['id'],
-                    source_id=source_id,
-                    object_name=normalized.get('object_name'),
-                    coordinates=normalized.get('coordinates'),
-                    observation_date=normalized['observation_date'],
-                    instrument=normalized.get('instrument'),
-                    wavelength=normalized.get('wavelength'),
-                    data_url=normalized.get('data_url'),
-                    raw_data_path=normalized.get('raw_data_path'),
-                    metadata=normalized.get('metadata', {}),
-                    processed=True,
-                )
+            except Exception:
+                logger.error("store_publication_failed", source_id=source_id, exc_info=True)
+        else:
+            # Observation
+            from cosmos.db.models import Observation
+            obs = Observation(
+                id=normalized['id'],
+                source_id=source_id,
+                object_name=normalized.get('object_name'),
+                coordinates=normalized.get('coordinates'),
+                observation_date=normalized['observation_date'],
+                instrument=normalized.get('instrument'),
+                wavelength=normalized.get('wavelength'),
+                data_url=normalized.get('data_url'),
+                raw_data_path=normalized.get('raw_data_path'),
+                metadata=normalized.get('metadata', {}),
+                processed=True,
+            )
+            try:
                 async for db in get_db():
                     db.add(obs)
                     await db.commit()
+            except Exception:
+                logger.error("store_observation_failed", source_id=source_id, exc_info=True)

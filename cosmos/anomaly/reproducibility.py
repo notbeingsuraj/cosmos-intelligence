@@ -1,8 +1,8 @@
 """Reproducibility checker for anomaly detection pipeline."""
 
-from typing: List, Dict, Any, Optional
+from typing import List, Dict, Any, Optional
 from dataclasses import dataclass
-from datetime: datetime
+from datetime import datetime
 import hashlib
 import json
 import structlog

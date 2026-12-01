@@ -175,7 +175,7 @@ class CrossDatasetMatcher:
         # For now, placeholder
         return []
     
-    def link_anomalies(self, anomaly_id_1: str, anomaly_id_2: str,
+    async def link_anomalies(self, anomaly_id_1: str, anomaly_id_2: str,
                       link_type: str, correlation: float = None,
                       lag_minutes: int = None,
                       spatial_sep_arcsec: float = None,

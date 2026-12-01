@@ -1,8 +1,8 @@
 """Cross-dataset correlation module."""
 
-from typing: List, Dict, Any, Optional, Tuple
+from typing import List, Dict, Any, Optional, Tuple
 from dataclasses import dataclass
-from datetime: datetime
+from datetime import datetime
 import structlog
 
 from cosmos.anomaly.correlation_engine import CorrelationEngine
